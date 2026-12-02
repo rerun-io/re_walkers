@@ -3,16 +3,16 @@ help:
 
 [group('develop')]
 check-lean:
-    cargo check -p walkers
+    cargo check -p re_walkers
 
 [group('develop')]
 check-all-features:
-    cargo check -p walkers --all-features
+    cargo check -p re_walkers --all-features
 
 # Vector drawing without MVT, which is what `walkers_extras` uses.
 [group('develop')]
 check-vector:
-    cargo check -p walkers --features vector
+    cargo check -p re_walkers --features vector
 
 [group('develop')]
 check-demos:
@@ -37,7 +37,7 @@ lints:
     cargo fmt --all --check
     cargo clippy --all-features -- -D warnings
     # Without `vector`, which is how Rerun uses Walkers.
-    cargo clippy -p walkers --features pmtiles -- -D warnings
+    cargo clippy -p re_walkers --features pmtiles -- -D warnings
     cargo doc --no-deps
 
 [group('develop')]
@@ -46,8 +46,8 @@ typos:
 
 [group('develop')]
 bench:
-    cargo bench -p walkers --features mvt --bench decode_mvt
-    cargo bench -p walkers --features mvt --bench place_texts
+    cargo bench -p re_walkers --features mvt --bench decode_mvt
+    cargo bench -p re_walkers --features mvt --bench place_texts
 
 # Build the book into `book/build`, with the demos its chapters embed.
 [group('book')]
@@ -65,7 +65,7 @@ book-serve:
 
 [group('publish')]
 publish *args:
-    cargo publish -p walkers -p walkers_extras {{ args }}
+    cargo publish -p re_walkers {{ args }}
 
 # Bounding box roughly covering Dolnośląskie
 DOLNOSLASKIE_BBOX := "14.757385,50.069481,17.341919,51.248163"

@@ -1,13 +1,16 @@
 [package]
-name = "walkers"
+name = "re_walkers"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
-description = "slippy map widget for egui"
-repository.workspace = true
+description = "Temporary fork of walkers, a slippy map widget for egui. Use the walkers crate instead."
+repository = "https://github.com/rerun-io/re_walkers"
 license.workspace = true
 keywords.workspace = true
 categories.workspace = true
+
+[lib]
+name = "walkers"
 
 [dependencies]
 bytemuck = { workspace = true, optional = true }
